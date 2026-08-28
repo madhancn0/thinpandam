@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-terracotta-50: #fdf3ee;
+  --color-terracotta-100: #fae3d8;
+  --color-terracotta-200: #f4c5af;
+  --color-terracotta-300: #ec9f7e;
+  --color-terracotta-400: #e3754e;
+  --color-terracotta-500: #d9532f;
+  --color-terracotta-600: #c44023;
+  --color-terracotta-700: #a3311f;
+  --color-terracotta-800: #842a20;
+  --color-terracotta-900: #6c251d;
+
+  --color-turmeric-50: #fdf9eb;
+  --color-turmeric-100: #faf0cb;
+  --color-turmeric-200: #f5df99;
+  --color-turmeric-300: #efc85e;
+  --color-turmeric-400: #eaaf33;
+  --color-turmeric-500: #e2931d;
+  --color-turmeric-600: #c87215;
+  --color-turmeric-700: #a75314;
+  --color-turmeric-800: #884117;
+  --color-turmeric-900: #703617;
+
+  --color-marigold: #f59e0b;
+
+  --color-cream: #fffaf3;
+  --color-sand: #f4ead9;
+
+  --color-cocoa-800: #4a2c1a;
+  --color-cocoa-900: #331f12;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans Tamil", sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-cocoa-900);
+}
+
+@keyframes confetti-fade {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .animate-pop-in {
+    animation: pop-in 0.35s ease-out;
+  }
+}
