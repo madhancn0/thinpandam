@@ -27,7 +27,7 @@ export const PRODUCTS: Product[] = [
       { weight: "200 Gms", price: 150 },
       { weight: "400 Gms", price: 280 },
     ],
-    image: "/images/ribbon-pakkoda.jpg",
+    image: "images/ribbon-pakkoda.jpg",
   },
   {
     id: "coconut-milk-murukku",
@@ -41,7 +41,7 @@ export const PRODUCTS: Product[] = [
       { weight: "200 Gms", price: 150 },
       { weight: "400 Gms", price: 280 },
     ],
-    image: "/images/coconut-milk-murukku.jpg",
+    image: "images/coconut-milk-murukku.jpg",
   },
   {
     id: "achu-murukku",
@@ -55,7 +55,7 @@ export const PRODUCTS: Product[] = [
       { weight: "150 Gms", price: 110 },
       { weight: "300 Gms", price: 210 },
     ],
-    image: "/images/achu-murukku.jpg",
+    image: "images/achu-murukku.jpg",
   },
   {
     id: "athirasam",
@@ -66,7 +66,7 @@ export const PRODUCTS: Product[] = [
     badge: "Traditional",
     tags: ["Jaggery Sweet", "Soft & Chewy", "Heritage"],
     options: [{ weight: "250 Gms", price: 200 }],
-    image: "/images/athirasam.jpg",
+    image: "images/athirasam.jpg",
   },
   {
     id: "idli-podi",
@@ -77,6 +77,6 @@ export const PRODUCTS: Product[] = [
     badge: "Kitchen Staple",
     tags: ["Spicy", "Authentic Recipe", "No Preservatives"],
     options: [{ weight: "125 Gms", price: 90 }],
-    image: "/images/idli-podi.jpg",
+    image: "images/idli-podi.jpg",
   },
 ];
