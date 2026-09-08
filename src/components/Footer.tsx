@@ -3,11 +3,11 @@ import { STORE_CONFIG } from "../config/store";
 
 export default function Footer() {
   return (
-    <footer className="bg-cocoa-900 text-cream">
+    <footer className="bg-ink-900 text-cream">
       <div className="max-w-6xl mx-auto px-4 py-10">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="flex items-center gap-2">
-            <span className="h-10 w-10 rounded-full bg-terracotta-600 flex items-center justify-center">
+            <span className="h-10 w-10 rounded-full bg-teal-600 flex items-center justify-center">
               <Leaf className="h-5 w-5" />
             </span>
             <div>
@@ -20,7 +20,7 @@ export default function Footer() {
             href={`https://wa.me/${STORE_CONFIG.whatsappNumber}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-turmeric-500 text-cocoa-900 px-5 py-2.5 font-semibold hover:bg-turmeric-400 transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-mint-500 text-ink-900 px-5 py-2.5 font-semibold hover:bg-mint-400 transition-colors"
           >
             <MessageCircle className="h-4 w-4" /> Chat with us
           </a>

@@ -1,4 +1,4 @@
-import MarigoldBanner from "./components/MarigoldBanner";
+import TopBanner from "./components/TopBanner";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import TrustBadges from "./components/TrustBadges";
@@ -10,7 +10,7 @@ import DynamicCheckoutModal from "./components/DynamicCheckoutModal";
 function App() {
   return (
     <div className="min-h-screen">
-      <MarigoldBanner />
+      <TopBanner />
       <Header />
       <main>
         <Hero />

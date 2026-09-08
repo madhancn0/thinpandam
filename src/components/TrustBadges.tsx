@@ -27,23 +27,23 @@ export default function TrustBadges() {
   return (
     <section id="why" className="py-16 bg-sand">
       <div className="max-w-6xl mx-auto px-4">
-        <h2 className="text-center text-3xl font-extrabold text-cocoa-900">
-          Why <span className="text-terracotta-600">Thinpandam</span>?
+        <h2 className="text-center text-3xl font-extrabold text-ink-900">
+          Why <span className="text-teal-600">Thinpandam</span>?
         </h2>
-        <p className="mt-2 text-center text-cocoa-800/70">
+        <p className="mt-2 text-center text-ink-800/70">
           Honest ingredients, honest taste — from our kitchen to yours.
         </p>
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {FEATURES.map((f) => (
             <div
               key={f.title}
-              className="rounded-2xl bg-cream p-6 border border-terracotta-100 shadow-sm hover:shadow-md transition-shadow"
+              className="rounded-2xl bg-cream p-6 border border-teal-100 shadow-sm hover:shadow-md transition-shadow"
             >
-              <span className="inline-flex h-12 w-12 rounded-full bg-terracotta-100 text-terracotta-700 items-center justify-center">
+              <span className="inline-flex h-12 w-12 rounded-full bg-teal-100 text-teal-700 items-center justify-center">
                 <f.icon className="h-6 w-6" />
               </span>
-              <h3 className="mt-4 font-bold text-cocoa-900">{f.title}</h3>
-              <p className="mt-1 text-sm text-cocoa-800/70">{f.desc}</p>
+              <h3 className="mt-4 font-bold text-ink-900">{f.title}</h3>
+              <p className="mt-1 text-sm text-ink-800/70">{f.desc}</p>
             </div>
           ))}
         </div>

@@ -56,7 +56,7 @@ export default function CartDrawer() {
     `w-full rounded-xl border px-3 py-2.5 text-sm bg-white outline-none transition-colors ${
       errors[field]
         ? "border-red-400 focus:border-red-500"
-        : "border-terracotta-200 focus:border-terracotta-500"
+        : "border-teal-200 focus:border-teal-500"
     }`;
 
   const errorText = (field: string) =>
@@ -66,15 +66,15 @@ export default function CartDrawer() {
 
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true">
-      <div className="absolute inset-0 bg-cocoa-900/50" onClick={closeCart} />
+      <div className="absolute inset-0 bg-ink-900/50" onClick={closeCart} />
       <div className="absolute right-0 top-0 h-full w-full max-w-md bg-cream shadow-2xl flex flex-col animate-pop-in">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-terracotta-100">
-          <h2 className="text-lg font-bold text-cocoa-900 flex items-center gap-2">
-            <ShoppingBag className="h-5 w-5 text-terracotta-600" /> Your Cart
+        <div className="flex items-center justify-between px-5 py-4 border-b border-teal-100">
+          <h2 className="text-lg font-bold text-ink-900 flex items-center gap-2">
+            <ShoppingBag className="h-5 w-5 text-teal-600" /> Your Cart
           </h2>
           <button
             onClick={closeCart}
-            className="h-9 w-9 rounded-full hover:bg-terracotta-100 flex items-center justify-center text-cocoa-800"
+            className="h-9 w-9 rounded-full hover:bg-teal-100 flex items-center justify-center text-ink-800"
             aria-label="Close cart"
           >
             <X className="h-5 w-5" />
@@ -83,7 +83,7 @@ export default function CartDrawer() {
 
         <div className="flex-1 overflow-y-auto px-5 py-4">
           {items.length === 0 ? (
-            <div className="text-center py-16 text-cocoa-800/60">
+            <div className="text-center py-16 text-ink-800/60">
               <p className="text-5xl mb-3">🛒</p>
               <p className="font-semibold">Your cart is empty</p>
               <p className="text-sm mt-1">Add some freshly made snacks to get started.</p>
@@ -95,19 +95,19 @@ export default function CartDrawer() {
                 {items.map((item) => (
                   <li
                     key={`${item.productId}-${item.selectedWeight}`}
-                    className="flex items-start gap-3 rounded-2xl border border-terracotta-100 bg-white p-3"
+                    className="flex items-start gap-3 rounded-2xl border border-teal-100 bg-white p-3"
                   >
                     <div className="flex-1">
-                      <p className="font-semibold text-cocoa-900 text-sm">{item.name}</p>
-                      <p className="text-xs text-terracotta-700">{item.selectedWeight}</p>
-                      <p className="text-sm font-bold text-cocoa-900 mt-1">
+                      <p className="font-semibold text-ink-900 text-sm">{item.name}</p>
+                      <p className="text-xs text-teal-700">{item.selectedWeight}</p>
+                      <p className="text-sm font-bold text-ink-900 mt-1">
                         {formatINR(item.price * item.quantity)}
                       </p>
                     </div>
                     <div className="flex flex-col items-end gap-2">
                       <button
                         onClick={() => removeItem(item.productId, item.selectedWeight)}
-                        className="text-terracotta-600 hover:text-terracotta-800"
+                        className="text-teal-600 hover:text-teal-800"
                         aria-label="Remove item"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -121,12 +121,12 @@ export default function CartDrawer() {
                               item.quantity - 1
                             )
                           }
-                          className="h-7 w-7 rounded-full border border-terracotta-300 flex items-center justify-center text-terracotta-700"
+                          className="h-7 w-7 rounded-full border border-teal-300 flex items-center justify-center text-teal-700"
                           aria-label="Decrease"
                         >
                           <Minus className="h-3.5 w-3.5" />
                         </button>
-                        <span className="w-6 text-center text-sm font-bold text-cocoa-900">
+                        <span className="w-6 text-center text-sm font-bold text-ink-900">
                           {item.quantity}
                         </span>
                         <button
@@ -137,7 +137,7 @@ export default function CartDrawer() {
                               item.quantity + 1
                             )
                           }
-                          className="h-7 w-7 rounded-full border border-terracotta-300 flex items-center justify-center text-terracotta-700"
+                          className="h-7 w-7 rounded-full border border-teal-300 flex items-center justify-center text-teal-700"
                           aria-label="Increase"
                         >
                           <Plus className="h-3.5 w-3.5" />
@@ -148,13 +148,13 @@ export default function CartDrawer() {
                 ))}
               </ul>
 
-              <p className="mt-4 text-right font-bold text-cocoa-900">
-                Subtotal: <span className="text-terracotta-700">{formatINR(subtotal)}</span>
+              <p className="mt-4 text-right font-bold text-ink-900">
+                Subtotal: <span className="text-teal-700">{formatINR(subtotal)}</span>
               </p>
 
               {/* Guest checkout form */}
               <form onSubmit={handleProceed} className="mt-5 space-y-3">
-                <h3 className="font-bold text-cocoa-900 text-sm">Delivery Details (Guest)</h3>
+                <h3 className="font-bold text-ink-900 text-sm">Delivery Details (Guest)</h3>
                 <div>
                   <input
                     type="text"
@@ -227,7 +227,7 @@ export default function CartDrawer() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-turmeric-500 text-cocoa-900 px-6 py-3.5 font-bold hover:bg-turmeric-400 transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-mint-500 text-ink-900 px-6 py-3.5 font-bold hover:bg-mint-400 transition-colors"
                 >
                   <CreditCard className="h-5 w-5" /> Proceed to Payment · {formatINR(subtotal)}
                 </button>

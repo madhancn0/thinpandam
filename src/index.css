@@ -1,35 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-terracotta-50: #fdf3ee;
-  --color-terracotta-100: #fae3d8;
-  --color-terracotta-200: #f4c5af;
-  --color-terracotta-300: #ec9f7e;
-  --color-terracotta-400: #e3754e;
-  --color-terracotta-500: #d9532f;
-  --color-terracotta-600: #c44023;
-  --color-terracotta-700: #a3311f;
-  --color-terracotta-800: #842a20;
-  --color-terracotta-900: #6c251d;
+  --color-teal-50: #eef9fa;
+  --color-teal-100: #d7f0f3;
+  --color-teal-200: #b0e2e7;
+  --color-teal-300: #7ccdd3;
+  --color-teal-400: #45b7bf;
+  --color-teal-500: #1da1aa;
+  --color-teal-600: #02969e;
+  --color-teal-700: #047780;
+  --color-teal-800: #086067;
+  --color-teal-900: #0b4f56;
 
-  --color-turmeric-50: #fdf9eb;
-  --color-turmeric-100: #faf0cb;
-  --color-turmeric-200: #f5df99;
-  --color-turmeric-300: #efc85e;
-  --color-turmeric-400: #eaaf33;
-  --color-turmeric-500: #e2931d;
-  --color-turmeric-600: #c87215;
-  --color-turmeric-700: #a75314;
-  --color-turmeric-800: #884117;
-  --color-turmeric-900: #703617;
+  --color-mint-50: #f2fcfc;
+  --color-mint-100: #dff8f9;
+  --color-mint-200: #c0f0f2;
+  --color-mint-300: #90e5e8;
+  --color-mint-400: #59d2d7;
+  --color-mint-500: #34b4ba;
 
-  --color-marigold: #f59e0b;
+  --color-cream: #fdfefe;
+  --color-sand: #eef7f8;
 
-  --color-cream: #fffaf3;
-  --color-sand: #f4ead9;
-
-  --color-cocoa-800: #4a2c1a;
-  --color-cocoa-900: #331f12;
+  --color-ink-800: #123f45;
+  --color-ink-900: #0b2c31;
 }
 
 html {
@@ -40,7 +34,7 @@ body {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, "Noto Sans Tamil", sans-serif;
   background-color: var(--color-cream);
-  color: var(--color-cocoa-900);
+  color: var(--color-ink-900);
 }
 
 @keyframes confetti-fade {

@@ -50,7 +50,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
   return (
     <button
       onClick={copy}
-      className="inline-flex items-center gap-1.5 rounded-full border border-terracotta-300 bg-white px-3 py-1.5 text-xs font-semibold text-terracotta-700 hover:bg-terracotta-100 transition-colors"
+      className="inline-flex items-center gap-1.5 rounded-full border border-teal-300 bg-white px-3 py-1.5 text-xs font-semibold text-teal-700 hover:bg-teal-100 transition-colors"
     >
       {copied ? <Check className="h-3.5 w-3.5 text-green-600" /> : <Copy className="h-3.5 w-3.5" />}
       {copied ? "Copied!" : label}
@@ -85,14 +85,14 @@ export default function DynamicCheckoutModal() {
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
-      <div className="absolute inset-0 bg-cocoa-900/60" onClick={closeCheckout} />
+      <div className="absolute inset-0 bg-ink-900/60" onClick={closeCheckout} />
       <div className="relative min-h-full flex items-center justify-center p-4">
         <div className="w-full max-w-md rounded-3xl bg-cream shadow-2xl animate-pop-in overflow-hidden">
           {/* Header */}
-          <div className="bg-terracotta-600 text-cream px-5 py-4">
+          <div className="bg-teal-600 text-cream px-5 py-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs uppercase tracking-wider text-terracotta-100">Order ID</p>
+                <p className="text-xs uppercase tracking-wider text-teal-100">Order ID</p>
                 <p className="text-2xl font-extrabold">{orderId}</p>
               </div>
               <button
@@ -111,30 +111,30 @@ export default function DynamicCheckoutModal() {
 
           <div className="p-5 space-y-4">
             {/* QR code */}
-            <div className="flex flex-col items-center bg-white rounded-2xl border border-terracotta-100 p-4">
-              <QRCodeSVG value={upiUri} size={200} level="M" fgColor="#331f12" />
-              <p className="mt-3 text-sm font-semibold text-cocoa-900">
+            <div className="flex flex-col items-center bg-white rounded-2xl border border-teal-100 p-4">
+              <QRCodeSVG value={upiUri} size={200} level="M" fgColor="#0b2c31" />
+              <p className="mt-3 text-sm font-semibold text-ink-900">
                 Scan with any UPI app to pay
               </p>
-              <p className="text-xs text-cocoa-800/60 text-center">
+              <p className="text-xs text-ink-800/60 text-center">
                 Amount {formatINR(subtotal)} and Order ID {orderId} are pre-filled in the QR.
               </p>
             </div>
 
             {/* Deep links */}
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-cocoa-800/70 mb-2 flex items-center gap-1.5">
-                <Smartphone className="h-4 w-4 text-terracotta-600" /> Quick Pay on Mobile
+              <p className="text-xs font-semibold uppercase tracking-wider text-ink-800/70 mb-2 flex items-center gap-1.5">
+                <Smartphone className="h-4 w-4 text-teal-600" /> Quick Pay on Mobile
               </p>
               <div className="grid grid-cols-4 gap-2">
                 {APP_DEEPLINKS.map((app) => (
                   <a
                     key={app.name}
                     href={app.upi}
-                    className="flex flex-col items-center gap-1 rounded-xl border border-terracotta-200 bg-white py-2.5 hover:bg-terracotta-50 transition-colors"
+                    className="flex flex-col items-center gap-1 rounded-xl border border-teal-200 bg-white py-2.5 hover:bg-teal-50 transition-colors"
                   >
-                    <Wallet className="h-5 w-5 text-terracotta-600" />
-                    <span className="text-[11px] font-semibold text-cocoa-900">{app.name}</span>
+                    <Wallet className="h-5 w-5 text-teal-600" />
+                    <span className="text-[11px] font-semibold text-ink-900">{app.name}</span>
                   </a>
                 ))}
               </div>
@@ -149,7 +149,7 @@ export default function DynamicCheckoutModal() {
 
             {/* UTR input */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-cocoa-800/70 mb-1.5">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-ink-800/70 mb-1.5">
                 UPI Ref / UTR Number (optional but recommended)
               </label>
               <input
@@ -157,9 +157,9 @@ export default function DynamicCheckoutModal() {
                 value={utr}
                 onChange={(e) => setUtr(e.target.value)}
                 placeholder="e.g. 123456789012 (from your UPI app)"
-                className="w-full rounded-xl border border-terracotta-200 px-3 py-2.5 text-sm bg-white outline-none focus:border-terracotta-500"
+                className="w-full rounded-xl border border-teal-200 px-3 py-2.5 text-sm bg-white outline-none focus:border-teal-500"
               />
-              <p className="mt-1.5 text-xs text-cocoa-800/60 flex items-center gap-1">
+              <p className="mt-1.5 text-xs text-ink-800/60 flex items-center gap-1">
                 <ShieldCheck className="h-3.5 w-3.5 text-green-600" /> You can also pay now and
                 share the UTR for faster verification.
               </p>
@@ -173,7 +173,7 @@ export default function DynamicCheckoutModal() {
             >
               <MessageCircle className="h-5 w-5" /> Verify &amp; Send Order on WhatsApp 📲
             </button>
-            <p className="text-center text-xs text-cocoa-800/60">
+            <p className="text-center text-xs text-ink-800/60">
               Tapping above opens WhatsApp with all your order &amp; payment details pre-filled for
               the seller to confirm.
             </p>
