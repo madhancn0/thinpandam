@@ -6,6 +6,7 @@ import ProductGrid from "./components/ProductGrid";
 import Footer from "./components/Footer";
 import CartDrawer from "./components/CartDrawer";
 import DynamicCheckoutModal from "./components/DynamicCheckoutModal";
+import LoginModal from "./components/LoginModal";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
       <Footer />
       <CartDrawer />
       <DynamicCheckoutModal />
+      <LoginModal />
     </div>
   );
 }

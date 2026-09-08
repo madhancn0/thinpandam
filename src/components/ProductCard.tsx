@@ -5,14 +5,36 @@ import { useCartStore } from "../store/cart";
 import { formatINR } from "../utils/order";
 
 function ProductArt({ product }: { product: Product }) {
+  const [active, setActive] = useState(0);
+  const images = product.images;
+
   return (
-    <div className="h-44 rounded-2xl overflow-hidden">
-      <img
-        src={product.image}
-        alt={product.name}
-        className="h-full w-full object-cover"
-        loading="lazy"
-      />
+    <div>
+      <div className="h-44 rounded-2xl overflow-hidden">
+        <img
+          src={images[active]}
+          alt={product.name}
+          className="h-full w-full object-cover"
+          loading="lazy"
+          key={images[active]}
+        />
+      </div>
+      {images.length > 1 && (
+        <div className="mt-2 flex gap-2">
+          {images.map((src, idx) => (
+            <button
+              key={src}
+              onClick={() => setActive(idx)}
+              aria-label={`View photo ${idx + 1}`}
+              className={`h-12 w-12 rounded-lg overflow-hidden border-2 transition-colors ${
+                idx === active ? "border-teal-600" : "border-transparent opacity-70 hover:opacity-100"
+              }`}
+            >
+              <img src={src} alt="" className="h-full w-full object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

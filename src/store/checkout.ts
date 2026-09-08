@@ -5,6 +5,7 @@ import { generateOrderId } from "../utils/order";
 interface CheckoutState {
   isCartOpen: boolean;
   isCheckoutOpen: boolean;
+  isLoginOpen: boolean;
   orderId: string;
   customer: CustomerDetails | null;
   items: CartItem[];
@@ -14,11 +15,14 @@ interface CheckoutState {
   openCheckout: (customer: CustomerDetails, items: CartItem[], subtotal: number) => void;
   closeCheckout: () => void;
   resetOrder: () => void;
+  openLogin: () => void;
+  closeLogin: () => void;
 }
 
 export const useCheckoutStore = create<CheckoutState>((set) => ({
   isCartOpen: false,
   isCheckoutOpen: false,
+  isLoginOpen: false,
   orderId: "",
   customer: null,
   items: [],
@@ -37,4 +41,6 @@ export const useCheckoutStore = create<CheckoutState>((set) => ({
   closeCheckout: () => set({ isCheckoutOpen: false }),
   resetOrder: () =>
     set({ orderId: "", customer: null, items: [], subtotal: 0, isCheckoutOpen: false }),
+  openLogin: () => set({ isLoginOpen: true }),
+  closeLogin: () => set({ isLoginOpen: false }),
 }));

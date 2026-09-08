@@ -3,6 +3,7 @@ import { STORE_CONFIG } from "../config/store";
 export interface CustomerDetails {
   fullName: string;
   phone: string;
+  email?: string;
   address: string;
   landmark?: string;
   pincode: string;
@@ -66,6 +67,7 @@ export const generateWhatsAppOrderUrl = (
 👤 *Customer Details:*
 • Name: ${customer.fullName}
 • Phone: ${customer.phone}
+${customer.email ? `• Email: ${customer.email}\n` : ""}
 • Delivery Address: ${customer.address}, ${customer.landmark ? customer.landmark + ", " : ""}${customer.city} - ${customer.pincode}
 ${customer.notes ? `• Note: ${customer.notes}\n` : ""}
 📦 *Ordered Items:*

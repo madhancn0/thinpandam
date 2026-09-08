@@ -1,18 +1,39 @@
 import { useState } from "react";
-import { X, Minus, Plus, Trash2, ShoppingBag, CreditCard } from "lucide-react";
+import { X, Minus, Plus, Trash2, ShoppingBag, CreditCard, UserRound } from "lucide-react";
 import { useCartStore } from "../store/cart";
 import { useCheckoutStore } from "../store/checkout";
+import { useProfileStore } from "../store/profile";
 import { formatINR, type CustomerDetails } from "../utils/order";
 
 const EMPTY_CUSTOMER: CustomerDetails = {
   fullName: "",
   phone: "",
+  email: "",
   address: "",
   landmark: "",
   pincode: "",
   city: "",
   notes: "",
 };
+
+const profileToCustomer = (p: {
+  name: string;
+  phone: string;
+  email: string;
+  address: string;
+  landmark: string;
+  pincode: string;
+  city: string;
+}): CustomerDetails => ({
+  fullName: p.name,
+  phone: p.phone,
+  email: p.email,
+  address: p.address,
+  landmark: p.landmark,
+  pincode: p.pincode,
+  city: p.city,
+  notes: "",
+});
 
 export default function CartDrawer() {
   const isOpen = useCheckoutStore((s) => s.isCartOpen);
@@ -21,8 +42,12 @@ export default function CartDrawer() {
   const items = useCartStore((s) => s.items);
   const updateQuantity = useCartStore((s) => s.updateQuantity);
   const removeItem = useCartStore((s) => s.removeItem);
+  const profile = useProfileStore();
+  const hasSavedDetails = Boolean(profile.name && profile.phone);
 
-  const [customer, setCustomer] = useState<CustomerDetails>(EMPTY_CUSTOMER);
+  const [customer, setCustomer] = useState<CustomerDetails>(() =>
+    hasSavedDetails ? profileToCustomer(profile) : EMPTY_CUSTOMER
+  );
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   if (!isOpen) return null;
@@ -155,6 +180,18 @@ export default function CartDrawer() {
               {/* Guest checkout form */}
               <form onSubmit={handleProceed} className="mt-5 space-y-3">
                 <h3 className="font-bold text-ink-900 text-sm">Delivery Details (Guest)</h3>
+                {hasSavedDetails && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCustomer(profileToCustomer(profile));
+                      setErrors({});
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-teal-300 bg-teal-50 px-3 py-2 text-xs font-semibold text-teal-700 hover:bg-teal-100 transition-colors"
+                  >
+                    <UserRound className="h-3.5 w-3.5" /> Auto-fill with saved details
+                  </button>
+                )}
                 <div>
                   <input
                     type="text"
@@ -174,6 +211,15 @@ export default function CartDrawer() {
                     className={inputClass("phone")}
                   />
                   {errorText("phone")}
+                </div>
+                <div>
+                  <input
+                    type="email"
+                    placeholder="Email Address (optional)"
+                    value={customer.email}
+                    onChange={(e) => setField("email", e.target.value)}
+                    className={inputClass("email")}
+                  />
                 </div>
                 <div>
                   <textarea
