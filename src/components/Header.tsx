@@ -36,6 +36,9 @@ export default function Header() {
           <a href="#why" className="hover:text-teal-600 transition-colors">
             Why Us
           </a>
+          <a href="#/track" className="hover:text-teal-600 transition-colors">
+            Track Order
+          </a>
         </nav>
 
         <button

@@ -44,6 +44,9 @@ export const formatINR = (amount: number): string => {
   return "₹" + amount.toLocaleString("en-IN");
 };
 
+// Convert paise -> INR display string
+export const formatPaise = (paise: number): string => formatINR(paise / 100);
+
 // Build Formatted WhatsApp Order Link with Customer & Payment Details
 export const generateWhatsAppOrderUrl = (
   orderId: string,
@@ -81,4 +84,27 @@ ${utrNumber ? `🔢 *UPI Ref / UTR No:* ${utrNumber}` : `⚠️ *Status:* Paymen
 _Please confirm my order and share the dispatch timeline. Thank you!_`;
 
   return `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+};
+
+// Seller reminder sent after an online payment is completed via Razorpay
+export const generateSellerReminderUrl = (
+  orderId: string,
+  totalAmount: number,
+  paymentId?: string
+): string => {
+  const message = `✅ *PAYMENT RECEIVED - THINPANDAM*
+━━━━━━━━━━━━━━━━━━━━
+🆔 *Order ID:* ${orderId}
+💰 *Amount Paid:* ${formatINR(totalAmount)}
+💳 *Payment Mode:* Razorpay (Online)
+${paymentId ? `🔖 *Payment Ref:* ${paymentId}\n` : ""}
+_Kindly confirm the order and share the dispatch timeline with the customer._`;
+
+  return `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+};
+
+// WhatsApp chat link for the seller to reach a customer (used in the admin panel)
+export const generateCustomerChatUrl = (phone: string, message: string): string => {
+  const digits = phone.replace(/\D/g, "");
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 };
