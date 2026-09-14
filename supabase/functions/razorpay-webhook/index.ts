@@ -1,6 +1,7 @@
 import { corsPreflight, jsonResponse } from "../_shared/cors.ts";
 import { getSupabase } from "../_shared/supabase.ts";
 import { hmacSha256Hex, safeEqual } from "../_shared/crypto.ts";
+import { sendOrderEmail } from "../_shared/email.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return corsPreflight();
@@ -44,7 +45,7 @@ Deno.serve(async (req) => {
 
   const { data: order } = await supabase
     .from("orders")
-    .select("id, status")
+    .select("id, status, order_number, customer")
     .eq("razorpay_order_id", rzOrderId)
     .maybeSingle();
 
@@ -68,12 +69,34 @@ Deno.serve(async (req) => {
           })
           .eq("id", order.id);
         await supabase.from("order_events").insert({ order_id: order.id, status: desired });
+
+        const customerEmail = (order.customer as { email?: string } | null)?.email ?? "";
+        const summary = "Paid via Razorpay (UPI / card).";
+        await sendOrderEmail({
+          to: customerEmail,
+          orderNumber: order.order_number as string,
+          status: "paid",
+          paidSummary: summary,
+        });
+        await sendOrderEmail({
+          to: Deno.env.get("SELLER_EMAIL"),
+          orderNumber: order.order_number as string,
+          status: "paid",
+          paidSummary: summary,
+        });
       }
     }
   } else if (event.event === "payment.failed") {
     if (order.status === "created") {
       await supabase.from("orders").update({ status: "failed" }).eq("id", order.id);
       await supabase.from("order_events").insert({ order_id: order.id, status: "failed" });
+
+      const customerEmail = (order.customer as { email?: string } | null)?.email ?? "";
+      await sendOrderEmail({
+        to: customerEmail,
+        orderNumber: order.order_number as string,
+        status: "failed",
+      });
     }
   }
 

@@ -95,6 +95,31 @@ The dashboard lives at `https://madhancn0.github.io/thinpandam/#/admin`.
 5. Configure in **both** Test mode and Live mode.
 6. Use the dashboard's **"Test webhook"** button to verify it returns 200.
 
+## 5b. Automatic email notifications (free)
+
+Orders are emailed automatically when payment is received and on every status change
+(confirmed / dispatched / delivered / cancelled). Uses a free email provider — no custom domain
+needed, just verify a single sender email. Pick one:
+
+- **SendGrid** (recommended): https://sendgrid.com free plan → 100 emails/day.
+  Dashboard → `Settings → Sender Authentication` → verify your sender email (Single Sender).
+  Create an API key (`Settings → API Keys`).
+- **Brevo**: https://brevo.com free plan → 300 emails/day. Verify a sender email
+  (`Senders` tab), generate an SMTP/API key in Your API keys.
+
+Set these Supabase secrets:
+
+```bash
+supabase secrets set EMAIL_PROVIDER=sendgrid   # or brevo
+supabase secrets set EMAIL_API_KEY=your_provider_api_key
+supabase secrets set EMAIL_FROM=you@your-verified-sender.com
+supabase secrets set SELLER_EMAIL=you@gmail.com   # optional: copy of every new paid order
+supabase secrets set SITE_URL=https://madhancn0.github.io/thinpandam
+```
+
+Customers without an email simply don't get emails (WhatsApp deep-links still work). Undefined
+email vars are safe — the function skips silently.
+
 ## 6. Connect the frontend to your project
 
 `src/config/supabase.ts` reads `VITE_*` env vars and falls back to placeholders.

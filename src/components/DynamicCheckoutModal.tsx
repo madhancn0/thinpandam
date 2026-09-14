@@ -411,6 +411,14 @@ export default function DynamicCheckoutModal() {
         You can track this order anytime using your Order ID and phone number.
       </p>
 
+      {customer.email ? (
+        <p className="text-xs text-ink-800/50">
+          {success?.paymentMethod === "razorpay"
+            ? `A confirmation email is on its way to ${customer.email}.`
+            : `Order updates will be emailed to ${customer.email} once your payment is confirmed.`}
+        </p>
+      ) : null}
+
       <div className="space-y-2">
         <a
           href={trackOrderHref}

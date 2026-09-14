@@ -2,6 +2,7 @@ import { corsPreflight, jsonResponse } from "../_shared/cors.ts";
 import { getSupabase } from "../_shared/supabase.ts";
 import { hmacSha256Hex, safeEqual } from "../_shared/crypto.ts";
 import { getRazorpayCredentials } from "../_shared/razorpay.ts";
+import { sendOrderEmail } from "../_shared/email.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return corsPreflight();
@@ -27,7 +28,7 @@ Deno.serve(async (req) => {
 
     const { data: order, error: fetchErr } = await supabase
       .from("orders")
-      .select("id, razorpay_order_id, status")
+      .select("id, razorpay_order_id, status, order_number, customer")
       .eq("order_number", body.orderNumber)
       .maybeSingle();
 
@@ -59,6 +60,21 @@ Deno.serve(async (req) => {
         .eq("id", order.id);
 
       await supabase.from("order_events").insert({ order_id: order.id, status: "paid" });
+
+      const customerEmail = (order.customer as { email?: string } | null)?.email ?? "";
+      const summary = "Paid via Razorpay (UPI / card).";
+      await sendOrderEmail({
+        to: customerEmail,
+        orderNumber: order.order_number as string,
+        status: "paid",
+        paidSummary: summary,
+      });
+      await sendOrderEmail({
+        to: Deno.env.get("SELLER_EMAIL"),
+        orderNumber: order.order_number as string,
+        status: "paid",
+        paidSummary: summary,
+      });
     }
 
     return jsonResponse(200, {
